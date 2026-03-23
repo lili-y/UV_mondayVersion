@@ -47,19 +47,19 @@ public class MainController {
 
     @FXML
     private void omogociIme() {
-        imeField.setDisable(!imeField.isDisabled());    // extField naj se omogoči SAMO, ko je checkbox označen (pri Uredi options!)
+        imeField.setDisable(!imeField.isDisabled());
         statusLabel.setText("Omogočeno: Ime");
     }
 
     @FXML
     private void omogociTip() {
-        tipField.setDisable(false);
+        tipField.setDisable(!tipField.isDisabled());
         statusLabel.setText("Omogočeno: Tip vadbe");
     }
 
     @FXML
     private void omogociTermin() {
-        terminField.setDisable(false);
+        terminField.setDisable(!terminField.isDisabled());
         statusLabel.setText("Omogočeno: Termin");
     }
 
@@ -93,6 +93,7 @@ public class MainController {
 
             if(!ime.isEmpty() && !tip.isEmpty() && !termin.isEmpty() && !comboBox.getItems().contains(zapis)) {
                 comboBox.getItems().add(zapis);
+                comboBox.setValue(zapis); // updates the combobox so we see the selected value that we just added
             }
         }
         else if(odjavaRadio.isSelected()) {
